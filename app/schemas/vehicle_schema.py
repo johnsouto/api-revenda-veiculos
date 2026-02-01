@@ -1,11 +1,10 @@
-from pydantic import BaseModel
-from typing import Optional
+from pydantic import BaseModel, ConfigDict
 
 class VehicleBase(BaseModel):
-    brand: str
-    model: str
-    year: int
-    price: float
+    marca: str
+    modelo: str
+    ano: int
+    preco: float
 
 class VehicleCreate(VehicleBase):
     pass
@@ -13,5 +12,5 @@ class VehicleCreate(VehicleBase):
 class VehicleResponse(VehicleBase):
     id: int
 
-    class Config:
-        orm_mode = True
+    # Correção do Warning: 'orm_mode' agora é 'from_attributes'
+    model_config = ConfigDict(from_attributes=True)
